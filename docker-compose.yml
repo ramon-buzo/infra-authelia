@@ -1,0 +1,15 @@
+services:
+  authelia:
+    image: authelia/authelia:latest
+    container_name: authelia
+    restart: unless-stopped
+    volumes:
+      - ./config:/config
+    environment:
+      - TZ=America/Tijuana
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true

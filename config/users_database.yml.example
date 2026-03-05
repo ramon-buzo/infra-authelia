@@ -1,0 +1,7 @@
+users:
+  your_user_id:
+    displayname: "User Name"
+    password: "password"
+    email: your_email@your_domain
+    groups:
+      - admins

@@ -1,0 +1,63 @@
+theme: light
+
+identity_validation:
+  reset_password:
+    jwt_secret: your_secret
+
+server:
+  address: tcp://0.0.0.0:9091
+
+log:
+  level: info
+
+totp:
+  issuer: your_domain
+
+authentication_backend:
+  file:
+    path: /config/users_database.yml
+    password:
+      algorithm: argon2id
+
+access_control:
+  default_policy: deny
+  rules:
+    - domain: subdomain.your_domain
+      policy: bypass
+    - domain: subdomain1.your_domain
+      policy: two_factor
+    - domain: subdomain2.your_domain
+      policy: two_factor
+    - domain: subdomain3.your_domain
+      policy: two_factor
+    - domain: subdomain4.your_domain
+      policy: two_factor
+
+
+session:
+  secret: your_secret_2
+  expiration: 3600
+  inactivity: 300
+  cookies:
+    - domain: your_domain
+      authelia_url: https://auth.your_domain
+
+regulation:
+  max_retries: 3
+  find_time: 120
+  ban_time: 300
+
+storage:
+  encryption_key: your_secret_3
+  local:
+    path: /config/db.sqlite3
+
+notifier:
+  smtp:
+    address: submission://mailserver:587
+    username: authelia@your_domain
+    password: your_email_password
+    sender: authelia@your_domain
+    disable_require_tls: true
+    tls:
+      skip_verify: true
